@@ -611,7 +611,7 @@ __metadata:
   dependencies:
     react: "npm:19.2.7"
     react-dom: "npm:19.2.7"
-    react-router: "npm:7.17.0"
+    react-router: "npm:7.18.5"
     ts-loader: "npm:9.6.0"
     typescript: "npm:6.0.3"
     webpack: "npm:5.107.2"
@@ -626,9 +626,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"react-router@npm:7.17.0":
-  version: 7.17.0
-  resolution: "react-router@npm:7.17.0"
+"react-router@npm:7.18.5":
+  version: 7.18.5
+  resolution: "react-router@npm:7.18.5"
   dependencies:
     cookie: "npm:^1.0.1"
     set-cookie-parser: "npm:^2.6.0"
@@ -638,7 +638,7 @@ __metadata:
   peerDependenciesMeta:
     react-dom:
       optional: true
-  checksum: 10c0/dfa9b0182edba6fab14ef5ac297b292068e71e05bf7e07c6b45fe073d77002089e8e164542364232a8bbb0c7d3ec47b57b78db3984c4383e12308f2d31ad404a
+  checksum: 10c0/dbed9b4d0019873615028e2fe7bf7782ab4f41d9f287595b9a82f4a6d619dc5d3b88449fb3e717282f9f558312f29f88325372a7bb67355472703291607f9280
   languageName: node
   linkType: hard
 
