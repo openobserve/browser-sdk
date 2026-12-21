@@ -3,10 +3,10 @@ import { globalObject } from '../tools/globalObject'
 import type { DefaultPrivacyLevel } from '../domain/configuration'
 
 export interface BrowserWindowWithEventBridge {
-  DatadogEventBridge?: DatadogEventBridge
+  OpenObserveEventBridge?: OpenObserveEventBridge
 }
 
-export interface DatadogEventBridge {
+export interface OpenObserveEventBridge {
   getCapabilities?(): string
   getPrivacyLevel?(): DefaultPrivacyLevel
   getIsTraceSampled?(): 'true' | 'false' | 'null'
@@ -70,5 +70,5 @@ export function matchesHostEntry(host: string, entry: string): boolean {
 }
 
 function getEventBridgeGlobal() {
-  return (globalObject as BrowserWindowWithEventBridge).DatadogEventBridge
+  return (globalObject as BrowserWindowWithEventBridge).OpenObserveEventBridge
 }

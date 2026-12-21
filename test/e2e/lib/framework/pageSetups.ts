@@ -332,7 +332,7 @@ function setupEventBridge(servers: Servers, options: EventBridgeOptions = {}) {
   const capabilities = options.capabilities ?? ['records']
 
   return html`<script type="text/javascript">
-    window.DatadogEventBridge = {
+    window.OpenObserveEventBridge = {
       getCapabilities() {
         return '${JSON.stringify(capabilities)}'
       },

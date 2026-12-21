@@ -32,6 +32,33 @@ describe('canUseEventBridge', () => {
   })
 })
 
+describe('event bridge global name', () => {
+  const bridgeWithHosts = (hosts: string[]) => ({
+    getAllowedWebViewHosts: () => JSON.stringify(hosts),
+    send: () => undefined,
+  })
+  const globals = window as unknown as Record<string, unknown>
+
+  afterEach(() => {
+    delete globals.OpenObserveEventBridge
+    delete globals.SomeOtherEventBridge
+  })
+
+  it('should read the bridge registered by the native SDKs as OpenObserveEventBridge', () => {
+    globals.OpenObserveEventBridge = bridgeWithHosts([window.location.hostname])
+
+    expect(getEventBridge()).toBeDefined()
+    expect(canUseEventBridge()).toBeTrue()
+  })
+
+  it('should ignore a bridge registered under any other name', () => {
+    globals.SomeOtherEventBridge = bridgeWithHosts([window.location.hostname])
+
+    expect(getEventBridge()).toBeUndefined()
+    expect(canUseEventBridge()).toBeFalse()
+  })
+})
+
 describe('matchesHostEntry', () => {
   beforeEach(() => {
     spyOn(display, 'error')
@@ -135,7 +162,7 @@ describe('event bridge getIsTraceSampled', () => {
 
   it("should return null when the bridge returns 'null'", () => {
     mockEventBridge()
-    ;(window as BrowserWindowWithEventBridge).DatadogEventBridge!.getIsTraceSampled = () => 'null'
+    ;(window as BrowserWindowWithEventBridge).OpenObserveEventBridge!.getIsTraceSampled = () => 'null'
     const eventBridge = getEventBridge()!
 
     expect(eventBridge.getIsTraceSampled()).toBeNull()
@@ -163,7 +190,7 @@ describe('event bridge getPrivacyLevel', () => {
   })
 
   it('should return undefined if getPrivacyLevel not present in the bridge', () => {
-    delete (window as BrowserWindowWithEventBridge).DatadogEventBridge?.getPrivacyLevel
+    delete (window as BrowserWindowWithEventBridge).OpenObserveEventBridge?.getPrivacyLevel
     const eventBridge = getEventBridge()!
 
     expect(eventBridge.getPrivacyLevel()).toBeUndefined()

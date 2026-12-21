@@ -17,6 +17,7 @@
     { "literal": "DD_LOGS", "to": "O2_LOGS", "why": "Logs global API name" },
     { "literal": "datadogRum", "to": "openobserveRum", "why": "exported RUM API" },
     { "literal": "datadogLogs", "to": "openobserveLogs", "why": "exported Logs API" },
+    { "literal": "DatadogEventBridge", "to": "OpenObserveEventBridge", "why": "web view bridge global (window.OpenObserveEventBridge) and its type; must match the name the native iOS/Android/React Native SDKs register, #18347" },
     { "literal": "_DATADOG_SYNTHETICS_", "to": "_O2_SYNTHETICS_", "why": "synthetics window values" },
     { "literal": "datadog-synthetics-", "to": "openobserve-synthetics-", "why": "synthetics cookie names" },
 
