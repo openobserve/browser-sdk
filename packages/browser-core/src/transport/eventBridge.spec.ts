@@ -1,4 +1,4 @@
-import { mockEventBridge } from '../../test'
+import { mockEventBridge, registerCleanupTask } from '../../test'
 import { display } from '../tools/display'
 import { DefaultPrivacyLevel } from '../domain/configuration'
 import type { BrowserWindowWithEventBridge } from './eventBridge'
@@ -39,13 +39,15 @@ describe('event bridge global name', () => {
   })
   const globals = window as unknown as Record<string, unknown>
 
-  afterEach(() => {
-    delete globals.OpenObserveEventBridge
-    delete globals.SomeOtherEventBridge
-  })
+  function setGlobalBridge(name: string, hosts: string[]) {
+    globals[name] = bridgeWithHosts(hosts)
+    registerCleanupTask(() => {
+      delete globals[name]
+    })
+  }
 
   it('should read the bridge registered by the native SDKs as OpenObserveEventBridge', () => {
-    globals.OpenObserveEventBridge = bridgeWithHosts([window.location.hostname])
+    setGlobalBridge('OpenObserveEventBridge', [window.location.hostname])
 
     expect(getEventBridge()).toBeDefined()
     expect(canUseEventBridge()).toBeTrue()
@@ -53,7 +55,7 @@ describe('event bridge global name', () => {
 
   // Not the legacy name: the rebrand rename rule would rewrite that literal on the next upstream sync.
   it('should ignore a bridge registered under any other name', () => {
-    globals.SomeOtherEventBridge = bridgeWithHosts([window.location.hostname])
+    setGlobalBridge('SomeOtherEventBridge', [window.location.hostname])
 
     expect(getEventBridge()).toBeUndefined()
     expect(canUseEventBridge()).toBeFalse()
