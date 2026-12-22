@@ -51,6 +51,7 @@ describe('event bridge global name', () => {
     expect(canUseEventBridge()).toBeTrue()
   })
 
+  // Not the legacy name: the rebrand rename rule would rewrite that literal on the next upstream sync.
   it('should ignore a bridge registered under any other name', () => {
     globals.SomeOtherEventBridge = bridgeWithHosts([window.location.hostname])
 
