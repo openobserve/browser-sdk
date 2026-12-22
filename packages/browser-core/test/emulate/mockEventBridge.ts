@@ -1,6 +1,6 @@
 import { DefaultPrivacyLevel } from '../../src/domain/configuration'
 import { BridgeCapability } from '../../src/transport'
-import type { BrowserWindowWithEventBridge, DatadogEventBridge } from '../../src/transport'
+import type { BrowserWindowWithEventBridge, OpenObserveEventBridge } from '../../src/transport'
 import { registerCleanupTask } from '../registerCleanupTask'
 
 export function mockEventBridge({
@@ -14,7 +14,7 @@ export function mockEventBridge({
   capabilities?: BridgeCapability[]
   isTraceSampled?: boolean
 } = {}) {
-  const eventBridge: DatadogEventBridge = {
+  const eventBridge: OpenObserveEventBridge = {
     send: (_msg: string) => undefined,
     getAllowedWebViewHosts: () => JSON.stringify(allowedWebViewHosts),
     getCapabilities: () => JSON.stringify(capabilities),
@@ -22,10 +22,10 @@ export function mockEventBridge({
     getIsTraceSampled: isTraceSampled !== undefined ? () => String(isTraceSampled) as 'true' | 'false' : undefined,
   }
 
-  ;(window as BrowserWindowWithEventBridge).DatadogEventBridge = eventBridge
+  ;(window as BrowserWindowWithEventBridge).OpenObserveEventBridge = eventBridge
 
   registerCleanupTask(() => {
-    delete (window as BrowserWindowWithEventBridge).DatadogEventBridge
+    delete (window as BrowserWindowWithEventBridge).OpenObserveEventBridge
   })
   return eventBridge
 }
