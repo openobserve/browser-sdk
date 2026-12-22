@@ -29,13 +29,13 @@ You can include the SDK directly in your HTML using our CDN:
 
 ```html
 <!-- For logs collection -->
-<script src="https://browsersdk.openobserve.ai/0.4.3/openobserve-logs.js"></script>
+<script src="https://browsersdk.openobserve.ai/0.4.4/openobserve-logs.js"></script>
 
 <!-- For RUM -->
-<script src="https://browsersdk.openobserve.ai/0.4.3/openobserve-rum.js"></script>
+<script src="https://browsersdk.openobserve.ai/0.4.4/openobserve-rum.js"></script>
 
 <!-- For RUM Slim -->
-<script src="https://browsersdk.openobserve.ai/0.4.3/openobserve-rum-slim.js"></script>
+<script src="https://browsersdk.openobserve.ai/0.4.4/openobserve-rum-slim.js"></script>
 ```
 
 ## CDN Bundles
@@ -44,7 +44,7 @@ OpenObserve provides CDN bundles based on version:
 
 | Version | Logs                                                                               | RUM                                                                              | RUM Slim                                                                                   |
 | ------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| 0.4.3   | [openobserve-logs.js](https://browsersdk.openobserve.ai/0.4.3/openobserve-logs.js) | [openobserve-rum.js](https://browsersdk.openobserve.ai/0.4.3/openobserve-rum.js) | [openobserve-rum-slim.js](https://browsersdk.openobserve.ai/0.4.3/openobserve-rum-slim.js) |
+| 0.4.4   | [openobserve-logs.js](https://browsersdk.openobserve.ai/0.4.4/openobserve-logs.js) | [openobserve-rum.js](https://browsersdk.openobserve.ai/0.4.4/openobserve-rum.js) | [openobserve-rum-slim.js](https://browsersdk.openobserve.ai/0.4.4/openobserve-rum-slim.js) |
 
 ## Getting Started
 
